@@ -1,10 +1,16 @@
 # Logging
 
-Log file used:
+As part of the project, I reviewed authentication logs on the VM.
+
+## Log file
+
 - /var/log/auth.log
 
-What I checked:
-- Failed login attempts
-- SSH access activity
+## What I checked
 
-This helped verify that the system was configured correctly and that unwanted access attempts were handled.
+- failed login attempts
+- successful SSH logins
+
+## Why
+
+This helped me understand how login activity is recorded and how logs can be used to verify system behavior.
