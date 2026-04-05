@@ -1,46 +1,81 @@
-# Cloud Secure VM
+# Azure Secure VM Lab
 
-This project is about setting up and securing a virtual machine in the cloud.  
-The goal was to get hands-on experience with basic system hardening, network restrictions, and secure remote access.
+This project is about setting up and securing a Linux virtual machine in Microsoft Azure.
 
-## What I did
+The goal was to get hands-on experience with basic cloud security, limiting access, and understanding how logging and monitoring works in practice.
 
-- Created a Linux VM in the cloud
-- Set up SSH using key-based authentication
-- Disabled password login
-- Disabled root login
-- Restricted access using firewall rules
-- Installed Fail2ban to reduce brute-force attacks
-- Checked system logs for failed login attempts
+## Overview
 
-## Network setup
+In this lab, I created a simple Azure VM and focused on making it more secure by restricting access, reviewing logs, and enabling basic monitoring.
 
-I kept the system as restricted as possible.
+I tried to keep the setup realistic but still simple enough to understand each step.
 
-- Port 22 (SSH) is only open for my own IP
-- All other ports are closed
+## Setup summary
 
-This reduces unnecessary exposure and makes the system harder to access from outside.
+- Resource group: created in Azure
+- Region: chosen from available student regions
+- VM: Ubuntu Server
+- Size: small instance (B1s)
+- Public access: restricted as much as possible
+- SSH used for remote access
 
-## Logging and security
+## Network security
 
-I reviewed authentication logs to see login attempts and verify that the configuration works as expected.  
-Fail2ban was added to automatically block repeated failed login attempts.
+I created a Network Security Group (NSG) and used it to control access to the VM.
 
-## Why I made this
+- allowed SSH (port 22)
+- restricted access as much as possible
+- no unnecessary ports were opened
 
-I wanted to understand how a server is secured in practice, not just in theory.  
-This project gave me a better understanding of access control, firewall rules, and basic monitoring.
+The goal was to reduce exposure and only allow what I actually needed.
+
+## Hardening steps
+
+After creating the VM, I went through some basic hardening:
+
+- updated system packages
+- disabled root login
+- disabled password authentication
+- used SSH keys instead
+- installed fail2ban
+- reviewed firewall settings
+
+## Monitoring and logging
+
+I looked at authentication logs on the VM to understand login activity.
+
+- checked `/var/log/auth.log`
+- looked for failed login attempts
+- verified successful logins
+
+This helped me understand how activity is recorded and how logs can be used for basic monitoring.
+
+## Defender for Cloud
+
+I enabled Microsoft Defender for Cloud to see how Azure handles security recommendations.
+
+- confirmed that the VM was monitored
+- reviewed recommendations in the portal
+
+## Simple security check
+
+After setting everything up, I did a quick check of the setup:
+
+- SSH access was limited
+- no unnecessary services were exposed
+- logging was working
+- no obvious issues were found
 
 ## What I learned
 
-- How to secure SSH access properly
-- Why limiting open ports is important
-- How logs can be used to detect suspicious activity
-- How small configuration changes affect security
+- how to set up and access a VM in Azure
+- how to restrict access using NSG rules
+- why SSH hardening is important
+- how logs can be used to understand system activity
+- how Azure tools like Defender for Cloud can help with security
 
 ## Next steps
 
-- Add more monitoring
-- Automate setup steps
-- Try deploying the same setup using Terraform
+- restrict SSH to my own IP only
+- explore more monitoring options
+- try to automate the setup using Terraform
