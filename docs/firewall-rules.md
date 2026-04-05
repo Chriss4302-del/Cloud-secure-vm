@@ -1,6 +1,12 @@
 # Firewall Rules
 
-- Port 22 (SSH): Allowed from my IP only
-- All other ports: Blocked
+The goal was to keep the VM as restricted as possible.
 
-The goal was to keep the system as closed as possible and only allow necessary access.
+## Setup
+
+- SSH (port 22) was allowed
+- other inbound access was not enabled
+
+## Reason
+
+Limiting open ports reduces risk and makes the system less exposed.
